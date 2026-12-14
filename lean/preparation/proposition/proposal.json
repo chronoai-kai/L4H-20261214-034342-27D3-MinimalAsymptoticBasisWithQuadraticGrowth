@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a strictly increasing sequence $a_1<a_2<\\cdots$ of nonnegative integers",
+      "id": "sequence",
+      "lean_fragment": "∃ a : ℕ → ℕ,\n  StrictMono a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "值域 $A=\\{a_1,a_2,\\ldots\\}$ 是极小渐近二阶加法基",
+      "id": "range",
+      "lean_fragment": "(Set.range a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every sufficiently large nonnegative integer is the sum of two elements of $A$. The two summands may coincide.",
+      "id": "coverage",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ x ∈ A, ∃ y ∈ A, x + y = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "如果删去任意一个元素都会使无穷多个整数失去这种表示，就称这个基为极小。",
+      "id": "minimality",
+      "lean_fragment": "Minimal\n      (fun A : Set ℕ =>\n        ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ x ∈ A, ∃ y ∈ A, x + y = n)\n      (Set.range a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "和实常数 $c>0$",
+      "id": "constant",
+      "lean_fragment": "∃ c : ℝ, c ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{k\\to\\infty}\\frac{a_k}{k^2}=c\\,?$$",
+      "id": "limit",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (a k : ℝ) / (k : ℝ) ^ (2 : ℕ))\n        Filter.atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77787192e3c6bbd66ea08cc96baa33c44b255a48",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target states the indexed existence question as a closed Lean proposition. It fixes the meaning of eventual coverage, indispensable elements and the quadratic limit.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. J. W. S. Cassels answered the earlier question without minimality. Aron Bhalla reported an affirmative construction, and Liang Wan Yiu David supplied a construction with a specified positive limit and a Lean proof.",
+      "motivation": "Cassels constructed a basis with a positive quadratic limit by adding terms. Erdős and Graham asked whether such regular growth can coexist with a basis in which every element is indispensable.",
+      "statement": "Does there exist a strictly increasing sequence $a_1<a_2<\\cdots$ of nonnegative integers whose range $A=\\{a_1,a_2,\\ldots\\}$ is a minimal asymptotic additive basis of order two, and a real constant $c>0$ such that $$\\lim_{k\\to\\infty}\\frac{a_k}{k^2}=c\\,?$$",
+      "title": "Erdős Problem 326 on minimal asymptotic bases with quadratic growth"
+    },
+    "zh": {
+      "contribution": "本站用闭合 Lean 命题登记 E326 索引的存在问法，明确充分大整数的覆盖、每个基元素的必要性和递增枚举的二次极限。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在一九八〇年的专著中提出此问。J. W. S. Cassels 回答了不要求极小性的早期问题。Aron Bhalla 报告了肯定构造，Liang Wan Yiu David 给出了具有指定正极限的构造及 Lean 证明。",
+      "motivation": "Cassels 通过加入新项构造了具有正二次极限的加法基。Erdős 与 Graham 追问，能否保持这种增长规律，同时让基的每一个元素都不可删去。",
+      "statement": "是否存在严格递增的非负整数列 $a_1<a_2<\\cdots$ 和实常数 $c>0$，使得值域 $A=\\{a_1,a_2,\\ldots\\}$ 是极小渐近二阶加法基，且 $$\\lim_{k\\to\\infty}\\frac{a_k}{k^2}=c. $$",
+      "title": "渐近二次增长的极小二阶加法基（Erdős 第 326 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-034342-27D3-MinimalAsymptoticBasisWithQuadraticGrowth",
+  "review_scope": {
+    "boundary_cases": "覆盖包括 n=N，允许 x=y 且容许有限初段缺口。自然数序列可含零。趋于无穷使 k=0 的总定义无关，非零极限条件排除次二次的零极限。",
+    "correspondence": {
+      "conclusion": "同一个见证的值域须为极小渐近二阶基，且实数商须收敛到某个严格正的实常数。David 的固定极限为一万分之一，已经给出一个存在性见证。",
+      "correspondence": "固定 Formal Conjectures 主声明的余有限二重和展开为冻结稿的统一阈值。非负序列的非零实极限必为正，零起始枚举和平移一个指标保持极限。",
+      "definitions": "现代 E326 的基谓词要求所有充分大的非负整数都有恰好两项的表示，允许两项相同。对这个谓词的集合包含极小性等价于单删任意元素后出现无界缺口。",
+      "hypotheses": "存在一条严格递增的非负整数序列，以它的值域作为唯一的候选基。每次测试覆盖都对被测试集合设一个统一阈值，其后每个整数分别选择表示。",
+      "reviewer": "site-review-LxFOMpaqUmBh8eMzEEVn3h44ms2oMHcqQKjcSiCt5lQ",
+      "scope": "来源审核针对清单指定的 E326 版本。印本第 45 页另定义全覆盖与至多两项。第 48 页的全称子基问法可另由见证否证，表示计数的后续问题另有自己的量词与条件。",
+      "source_statement": "Erdős 与 Graham 在 1980 年专著第 5 节印本第 47 页末问极小二阶基能否具有二次极限，第 48 页首句猜测不能。清单沿 E326 索引选择非零极限的渐近表述。"
+    },
+    "dependencies": "Target.lean 直接导入 Mathlib，外部声明与引文只为审核提供依据。主命题的量词及谓词全部闭合，等价桥可由余有限滤子和二重集合和的定义得出。",
+    "domains": "指标、序列值、阈值、被表示数与两加数均在自然数域。极小性在自然数子集的包含序下求值，极限常数和比值取实数。",
+    "nonvacuity": "覆盖阈值以上有无穷多自然数。极小性同时断言基属性，并对每个成员施加删除条件。固定上游声明提供非空的实际见证。",
+    "preparer": "site-publication-77787192e3c6bbd66ea08cc96baa33c44b255a48",
+    "reviewer": "site-review-LxFOMpaqUmBh8eMzEEVn3h44ms2oMHcqQKjcSiCt5lQ",
+    "source_sha256": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733",
+    "target_digest": "f40eb6d681a06d8b20139634eaafef4d81de1fa78f18af5de2b5bad1b00edf9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, printed p. 47, final paragraph after Cassels’s construction, and p. 48, opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "J. W. S. Cassels answered the earlier question without minimality. Aron Bhalla reported an affirmative construction in May 2026. Liang Wan Yiu David obtained an independent construction with a specified positive limit and supplied a machine-checked Lean proof.",
+    "revision": "77787192e3c6bbd66ea08cc96baa33c44b255a48",
+    "sha256": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733"
+  },
+  "source_digest": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733",
+  "sources": {
+    "README.md": {
+      "sha256": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ a : ℕ → ℕ,\n  StrictMono a ∧\n    Minimal\n      (fun A : Set ℕ =>\n        ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ x ∈ A, ∃ y ∈ A, x + y = n)\n      (Set.range a) ∧\n    ∃ c : ℝ, c ≠ 0 ∧\n      Filter.Tendsto (fun k : ℕ => (a k : ℝ) / (k : ℝ) ^ (2 : ℕ))\n        Filter.atTop (nhds c)\n)\n",
+    "state": "preparing",
+    "target_digest": "f40eb6d681a06d8b20139634eaafef4d81de1fa78f18af5de2b5bad1b00edf9e"
+  },
+  "target_id": "proposition"
+}

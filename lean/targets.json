@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f40eb6d681a06d8b20139634eaafef4d81de1fa78f18af5de2b5bad1b00edf9e",
-      "source": {
-        "revision": "77787192e3c6bbd66ea08cc96baa33c44b255a48",
-        "path": "README.md",
-        "sha256": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 5, printed p. 47, final paragraph after Cassels’s construction, and p. 48, opening paragraph.",
-        "prior_credit": "J. W. S. Cassels answered the earlier question without minimality. Aron Bhalla reported an affirmative construction in May 2026. Liang Wan Yiu David obtained an independent construction with a specified positive limit and supplied a machine-checked Lean proof."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a strictly increasing sequence $a_1<a_2<\\cdots$ of nonnegative integers whose range $A=\\{a_1,a_2,\\ldots\\}$ is a minimal asymptotic additive basis of order two, and a real constant $c>0$ such that $$\\lim_{k\\to\\infty}\\frac{a_k}{k^2}=c\\,?$$",
@@ -36,7 +23,44 @@
           "title": "渐近二次增长的极小二阶加法基（Erdős 第 326 题）",
           "value": "形式化将极小性和二次极限写成明确条件，使正向构造可以对照 Erdős 与 Graham 的存在性问题验证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "覆盖包括 n=N，允许 x=y 且容许有限初段缺口。自然数序列可含零。趋于无穷使 k=0 的总定义无关，非零极限条件排除次二次的零极限。",
+        "correspondence": {
+          "conclusion": "同一个见证的值域须为极小渐近二阶基，且实数商须收敛到某个严格正的实常数。David 的固定极限为一万分之一，已经给出一个存在性见证。",
+          "correspondence": "固定 Formal Conjectures 主声明的余有限二重和展开为冻结稿的统一阈值。非负序列的非零实极限必为正，零起始枚举和平移一个指标保持极限。",
+          "definitions": "现代 E326 的基谓词要求所有充分大的非负整数都有恰好两项的表示，允许两项相同。对这个谓词的集合包含极小性等价于单删任意元素后出现无界缺口。",
+          "hypotheses": "存在一条严格递增的非负整数序列，以它的值域作为唯一的候选基。每次测试覆盖都对被测试集合设一个统一阈值，其后每个整数分别选择表示。",
+          "reviewer": "site-review-LxFOMpaqUmBh8eMzEEVn3h44ms2oMHcqQKjcSiCt5lQ",
+          "scope": "来源审核针对清单指定的 E326 版本。印本第 45 页另定义全覆盖与至多两项。第 48 页的全称子基问法可另由见证否证，表示计数的后续问题另有自己的量词与条件。",
+          "source_statement": "Erdős 与 Graham 在 1980 年专著第 5 节印本第 47 页末问极小二阶基能否具有二次极限，第 48 页首句猜测不能。清单沿 E326 索引选择非零极限的渐近表述。"
+        },
+        "dependencies": "Target.lean 直接导入 Mathlib，外部声明与引文只为审核提供依据。主命题的量词及谓词全部闭合，等价桥可由余有限滤子和二重集合和的定义得出。",
+        "domains": "指标、序列值、阈值、被表示数与两加数均在自然数域。极小性在自然数子集的包含序下求值，极限常数和比值取实数。",
+        "evidence": {
+          "audit_sha256": "aa02b6db7f11f6657bd5fcfafcf1a13e5740813ffc4837a70936232c314ba879",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f1cede48224bbf30677dfbb7e18669e9267ca54cff8848eaef2c2063a38b127"
+        },
+        "nonvacuity": "覆盖阈值以上有无穷多自然数。极小性同时断言基属性，并对每个成员施加删除条件。固定上游声明提供非空的实际见证。",
+        "preparer": "site-publication-77787192e3c6bbd66ea08cc96baa33c44b255a48",
+        "reviewer": "site-review-LxFOMpaqUmBh8eMzEEVn3h44ms2oMHcqQKjcSiCt5lQ",
+        "source_sha256": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733",
+        "target_digest": "f40eb6d681a06d8b20139634eaafef4d81de1fa78f18af5de2b5bad1b00edf9e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, printed p. 47, final paragraph after Cassels’s construction, and p. 48, opening paragraph.",
+        "path": "README.md",
+        "prior_credit": "J. W. S. Cassels answered the earlier question without minimality. Aron Bhalla reported an affirmative construction in May 2026. Liang Wan Yiu David obtained an independent construction with a specified positive limit and supplied a machine-checked Lean proof.",
+        "revision": "77787192e3c6bbd66ea08cc96baa33c44b255a48",
+        "sha256": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733"
+      },
+      "state": "ready",
+      "target_digest": "f40eb6d681a06d8b20139634eaafef4d81de1fa78f18af5de2b5bad1b00edf9e"
     }
   }
 }

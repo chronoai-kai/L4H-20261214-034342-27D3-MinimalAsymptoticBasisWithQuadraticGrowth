@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然数指标从零起。令 b_k=a(k−1)（k≥1），b_k/k² 等于 a(k−1)/(k−1)² 乘趋于一的因子，首项除外。",
+      "clause": "sequence",
+      "conclusion": "一个严格递增的无限自然数序列即可见证这一分句。不可用有限前缀或带重复的列举代替。",
+      "definitions": "ℕ → ℕ 同时固定数列的指标和值为自然数。自然数的通常严格序给出无重复的递增枚举。",
+      "dependencies": "依赖 Mathlib 的 StrictMono 与自然数线序。把指标平移一位保留值域、严格次序和二次极限。",
+      "hypotheses": "严格递增是见证数列必须满足的合取。后面的极小性和收敛性也必须用这同一条数列。",
+      "nonvacuity": "例如恒等数列满足严格递增，说明这一分句有实例。它的极限是零，无法满足本题的完整见证条件。",
+      "quantifiers": "最外层存在量词绑定一条定义在全部自然数上的序列。StrictMono 展开为对每对指标 i<j 都有 a(i)<a(j)。",
+      "scope_and_credit": "两种语言都采用无限递增序列。印本第 47 页和 E326 索引的首项编号为一，Lean 采用零起始的惯例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零可以是首项。它只有在序列取到它时才属于值域。值域中的加数也各自有实际枚举指标。",
+      "clause": "range",
+      "conclusion": "极小性作用于 a 的整个值域。选择另一个集合为基无法给当前序列提供这一条件。",
+      "definitions": "Set.range a 收集序列的全部值。严格递增使 a 成为该自然数集合按通常次序排列的枚举。",
+      "dependencies": "使用 Mathlib 的 Set.range 成员定义。该定义把覆盖的两项、删项的元素和极限的数列连在同一个 a 上。",
+      "hypotheses": "求和所用集合取该值域。随后极限所用的分子仍取该序列，同一个见证承担这两个条件。",
+      "nonvacuity": "严格递增的自然数列注入自然数，值域为无限集。无限值域仍须另证能覆盖充分大的整数。",
+      "quantifiers": "A 由同一个外层见证 a 唯一确定。对任意 x，x 属于 A 当且仅当存在自然数指标 k 使 a(k)=x。",
+      "scope_and_credit": "E326 索引把 A 写为递增枚举形成的集合。冻结中英文以值域解释这同一对象，原问归于 Erdős 与 Graham。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 纳入覆盖。重复表示如 x+x 合法，阈值之前可以出现缺口，零按自然数及阈值规则处理。",
+      "clause": "coverage",
+      "conclusion": "达到阈值及其以上的每个自然数都有两项表示。自然数上的有限例外恰对应索引版本的渐近覆盖。",
+      "definitions": "x、y 都属于同一个 A，求和和等号在自然数中。自加是合法表示，谓词没有次序或互异限制。",
+      "dependencies": "固定 Formal Conjectures 的 Basis.lean 第 79–80、109–115 行将二阶基展开为余有限的两项和。在自然数上余有限恰为包含一条尾部。",
+      "hypotheses": "唯一逐点前提是 n≥N。候选集合先须满足覆盖谓词，极小性还会把同一个谓词用于每个子集。",
+      "nonvacuity": "每个阈值 N 都有无穷多个 n≥N，空集或有限集不能凭空满足覆盖。全体自然数可用 0+n 给出覆盖实例。",
+      "quantifiers": "对给定集合先存在一个阈值 N，随后对每一个 n≥N 都存在两项 x、y。两项可以随 n 变动，阈值对整条尾部统一。",
+      "scope_and_credit": "此条对应清单及 E326 索引的渐近恰好两项版本。印本第 45 页另定义所有正整数由至多两项覆盖，书中允许重复。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "删项若只造成有限个缺口，仍可把阈值放到最大缺口之后。每个元素均受检，包括见证值域若含有的零。",
+      "clause": "minimality",
+      "conclusion": "单删不再覆盖整条尾部等价于有任意大的缺口。取下界大于原覆盖阈值，就得到原可表示而删项后失去表示的整数。",
+      "definitions": "在集合包含序上，Minimal 要求 A 满足基谓词且任一仍满足谓词的子集等于 A。两项覆盖随集合扩大而保持。",
+      "dependencies": "等价论证依赖集合包含和覆盖谓词的单调性。自然数中的无界集合等价于无限集合，保证中文的无穷多个含义。",
+      "hypotheses": "对任何真子集 B 取 t∈A∖B，则 B 包含于 A∖{t}。若 B 覆盖尾部，单删后的集合也覆盖，故单删条件足够。",
+      "nonvacuity": "Minimal 的定义包含原集合的基性质。空集既无待删元素也无尾部表示，因此无法以空的全称断言充当极小基。",
+      "quantifiers": "对每个 t∈A 及任意 M，都有某个 n≥M 无法用 A 删去 t 后的两项表示。反例 n 可以依赖 t 和 M。",
+      "scope_and_credit": "这正是 E326 索引对无真子基的要求。Cassels 早期结果提供覆盖和增长，David 的完整构造还给每个元素任意大的必经和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零极限由显式条件排除。若负数 c 是极限，取 ε 为其绝对值的一半，尾部商必须落到负半轴，和尾部非负矛盾。",
+      "clause": "constant",
+      "conclusion": "正实数必非零，反过来非负实极限一旦排除零就严格为正。因此两种表示保留相同的存在问法。",
+      "definitions": "题面的 c>0 和 Lean 的 c≠0 在这个收敛命题中等价。自然数值和实数平方保证尾部商非负，其实极限也非负。",
+      "dependencies": "等价依赖 (a k : ℝ) 非负、平方分母为正于 k≥1，以及极限保持尾部非负。它与加法基条件并列。",
+      "hypotheses": "要推出严格为正，需同时用后项 Tendsto 与非零条件。只有非零而无收敛及非负性时无法推出 c>0。",
+      "nonvacuity": "c 不须预先给定，可随见证 a 而定。David 的 c=1/10000 是一个有效见证，索引没有要求最优或任意给定的常数。",
+      "quantifiers": "在同一个 a 的条件之下存在一个实数 c。该常数对所有指标固定，并须与后续极限的终点一致。",
+      "scope_and_credit": "1980 年印本公式只写 c，Cassels 的二次增长语境及 Bloom 对非零条件的说明支持清单选用的 E326 版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 处 Lean 实数除法有总定义。atTop 忽略任意有限前缀，因此该项不影响实极限或与一开始编号的对应。",
+      "clause": "limit",
+      "conclusion": "目标要求整个序列的商收敛到 c。增长量级相同、上下极限夹在正数间或某个子序列收敛都不足以代替。",
+      "definitions": "分子和指标都显式转成实数，以自然数指数二对分母求平方，再作实数除法。atTop 指自然数指标趋向无穷。",
+      "dependencies": "使用 Mathlib 的 Filter.Tendsto、Filter.atTop、nhds 及实数幂。固定 Formal Conjectures 的主命题采用同一商与同一滤子。",
+      "hypotheses": "所求极限使用前面同一见证序列和同一实常数，且必须与基的覆盖和极小性同时成立。",
+      "nonvacuity": "atTop 的尾部非空且无界，任给容差都必须约束无穷多项。David 固定极限定理给出的见证实际收敛。",
+      "quantifiers": "实极限展开为每个 ε>0 都存在自然数 K，且所有 k≥K 都有商与同一 c 的距离小于 ε。K 可随 ε 变动。",
+      "scope_and_credit": "证明整个存在命题给 E326 肯定答案并推翻原书的不存在猜测。否证 Lean 目标则断言没有任何满足渐近版本全部条件的见证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f1cede48224bbf30677dfbb7e18669e9267ca54cff8848eaef2c2063a38b127",
+  "repository": "lean4human/L4H-20261214-034342-27D3-MinimalAsymptoticBasisWithQuadraticGrowth",
+  "reviewer_operation": "site-review-LxFOMpaqUmBh8eMzEEVn3h44ms2oMHcqQKjcSiCt5lQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核读 1980 年原书第 5 节印本第 45、47、48 页（PDF 第 41、43、44 页），并对照所登记的 E326 索引及固定 Formal Conjectures。第 47 页的原求是存在性，第 48 页首句给出否定猜测。印本的基约定是所有正整数由至多两项表示，E326 索引明确采用渐近恰好两项及非零极限。本条按清单所指的索引版本登记。双语稿和 Lean 保留同一个数列的递增性、值域的覆盖和极小性、以及非零有限实极限。David 的固定 Lean 主定理按同一量词顺序证明整个目标，其书面定理的全覆盖见证还能经删零回答印本的全覆盖问法。第 48 页的全称子基问法有反例，但其否证本身不推出正极限存在。原书在该版本只提出问题及猜测，后续解答另由固定引文归功。",
+  "source_digest": "fc5f916d9f1ff2e82aab208b1f00e7999548503716365af54ae2f54b2728c733",
+  "target_id": "proposition"
+}
