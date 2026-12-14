@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-034342-27D3-MinimalAsymptoticBasisWithQuadraticGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f40eb6d681a06d8b20139634eaafef4d81de1fa78f18af5de2b5bad1b00edf9e",
+      "source": {
+        "revision": "0166546b3a5dcaf671e5590b4767fdcb52485c78",
+        "path": "README.md",
+        "sha256": "c879d3a205f83dc40380a8892ade1fd645b19f9fe3678b4f796c06ad41dc9f1e",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, printed p. 47, final paragraph after Cassels’s construction, and p. 48, opening paragraph.",
+        "prior_credit": "J. W. S. Cassels answered the earlier question without minimality. Aron Bhalla reported an affirmative construction in May 2026. Liang Wan Yiu David obtained an independent construction with a specified positive limit and supplied a machine-checked Lean proof."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a strictly increasing sequence $a_1<a_2<\\cdots$ of nonnegative integers whose range $A=\\{a_1,a_2,\\ldots\\}$ is a minimal asymptotic additive basis of order two, and a real constant $c>0$ such that $$\\lim_{k\\to\\infty}\\frac{a_k}{k^2}=c\\,?$$",
+          "title": "Erdős Problem 326 on minimal asymptotic bases with quadratic growth",
+          "value": "A formal statement fixes the meaning of minimality and of the quadratic limit so that the construction can be checked against the existence question posed by Erdős and Graham."
+        },
+        "zh": {
+          "statement": "是否存在严格递增的非负整数列 $a_1<a_2<\\cdots$ 和实常数 $c>0$，使得值域 $A=\\{a_1,a_2,\\ldots\\}$ 是极小渐近二阶加法基，且 $$\\lim_{k\\to\\infty}\\frac{a_k}{k^2}=c. $$",
+          "title": "渐近二次增长的极小二阶加法基（Erdős 第 326 题）",
+          "value": "形式化将极小性和二次极限写成明确条件，使正向构造可以对照 Erdős 与 Graham 的存在性问题验证。"
+        }
+      }
+    }
+  }
 }
